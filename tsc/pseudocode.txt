@@ -1,0 +1,50 @@
+START
+
+create products dictionary:
+	item_name -> {price, stock}
+ DISPLAY "Available items with prices and stock:"
+Using for loop display the items, their price and stock
+
+  INITIALIZE cart AS empty list
+  INITIALIZE total_cost = 0
+
+using while loop:
+	PROMPT user: "Enter item name (or 'done' to finish): "
+      	READ choice
+	
+	IF choice == "done"
+         		 EXIT loop
+
+	IF choice NOT IN items
+          		DISPLAY "Item not found."
+          		CONTINUE
+
+      	PROMPT user: "Enter quantity: "
+      	READ quantity
+
+	IF quantity > items[choice].stock
+         		 DISPLAY "Not enough stock available."
+          		CONTINUE
+
+	 ADD (choice, quantity) TO cart
+    	total_cost = total_cost + (items[choice].price * quantity)
+
+Exiting the while loop
+
+DISPLAY the TotalPrice
+
+ PROMPT user: "Enter payment amount: "
+  READ payment
+
+IF payment < total_cost
+      DISPLAY "Insufficient funds. Transaction cancelled."
+      EXIT
+
+change = payment - total_cost
+  DISPLAY "Change: ", change
+
+update the products dictionary
+
+DISPLAY "Purchase successful. Stock updated."
+
+END
